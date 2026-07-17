@@ -3,10 +3,11 @@ package com.careerconnect.controller;
 import com.careerconnect.entity.PlacementDrive;
 import com.careerconnect.service.DriveService;
 import com.careerconnect.service.impl.DriveServiceImpl;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/drives")
@@ -20,8 +21,13 @@ public class DriveController {
     }
 
     @GetMapping("/{id}")
-    public Optional<PlacementDrive> getDriveById(@PathVariable String id) {
-        return driveService.getDriveById(id);
+    public PlacementDrive getDriveById(@PathVariable String id) {
+        return driveService.getDriveById(id)
+                .orElseThrow(() ->
+                        new ResponseStatusException(
+                                HttpStatus.NOT_FOUND,
+                                "Drive not found with id: " + id
+                        ));
     }
 
     @GetMapping

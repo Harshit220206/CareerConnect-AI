@@ -15,7 +15,9 @@ public class Application {
     public Application() {
     }
 
-    public Application(String id, String studentId, String driveId,
+    public Application(String id,
+                       String studentId,
+                       String driveId,
                        ApplicationStatus applicationStatus,
                        LocalDateTime appliedAt) {
         this.id = id;

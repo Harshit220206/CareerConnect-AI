@@ -3,6 +3,8 @@ package com.careerconnect.controller;
 import com.careerconnect.entity.Student;
 import com.careerconnect.service.StudentService;
 import com.careerconnect.service.impl.StudentServiceImpl;
+import jakarta.validation.Valid;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -15,28 +17,36 @@ public class StudentController {
     private final StudentService studentService = new StudentServiceImpl();
 
     @PostMapping
-    public Student registerStudent(@RequestBody Student student) {
-        return studentService.registerStudent(student);
+    public ResponseEntity<Student> registerStudent(@Valid @RequestBody Student student) {
+        Student savedStudent = studentService.registerStudent(student);
+        return ResponseEntity.ok(savedStudent);
     }
 
     @GetMapping("/{id}")
-    public Optional<Student> getStudentById(@PathVariable String id) {
-        return studentService.getStudentById(id);
+    public ResponseEntity<Student> getStudentById(@PathVariable String id) {
+        Optional<Student> student = studentService.getStudentById(id);
+
+        if (student.isPresent()) {
+            return ResponseEntity.ok(student.get());
+        }
+
+        return ResponseEntity.notFound().build();
     }
 
     @GetMapping
-    public List<Student> getAllStudents() {
-        return studentService.getAllStudents();
+    public ResponseEntity<List<Student>> getAllStudents() {
+        return ResponseEntity.ok(studentService.getAllStudents());
     }
 
     @PutMapping
-    public Student updateStudent(@RequestBody Student student) {
-        return studentService.updateStudent(student);
+    public ResponseEntity<Student> updateStudent(@Valid @RequestBody Student student) {
+        Student updatedStudent = studentService.updateStudent(student);
+        return ResponseEntity.ok(updatedStudent);
     }
 
     @DeleteMapping("/{id}")
-    public String deleteStudent(@PathVariable String id) {
+    public ResponseEntity<String> deleteStudent(@PathVariable String id) {
         studentService.deleteStudent(id);
-        return "Student Deleted Successfully";
+        return ResponseEntity.ok("Student Deleted Successfully");
     }
 }

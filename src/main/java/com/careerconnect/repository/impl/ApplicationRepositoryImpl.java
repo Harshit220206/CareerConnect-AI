@@ -32,7 +32,9 @@ public class ApplicationRepositoryImpl implements ApplicationRepository {
 
         for (Application application : applicationDatabase.values()) {
 
-            if (application.getStudentId().equals(studentId)) {
+            if (application.getStudentId() != null &&
+                    application.getStudentId().equals(studentId)) {
+
                 result.add(application);
             }
         }
@@ -47,7 +49,9 @@ public class ApplicationRepositoryImpl implements ApplicationRepository {
 
         for (Application application : applicationDatabase.values()) {
 
-            if (application.getDriveId().equals(driveId)) {
+            if (application.getDriveId() != null &&
+                    application.getDriveId().equals(driveId)) {
+
                 result.add(application);
             }
         }

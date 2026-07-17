@@ -1,16 +1,40 @@
 package com.careerconnect.entity;
 
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
 import java.util.List;
 
 public class Student {
 
+    @NotBlank(message = "Student ID is required")
     private String id;
+
+    @NotBlank(message = "Student name is required")
     private String name;
+
+    @Email(message = "Enter a valid email")
+    @NotBlank(message = "Email is required")
     private String email;
+
+    @NotBlank(message = "Programme is required")
     private String programme;
+
+    @NotNull(message = "Graduation year is required")
     private Integer graduationYear;
+
+    @NotNull(message = "CGPA is required")
+    @Min(value = 0, message = "CGPA cannot be less than 0")
+    @Max(value = 10, message = "CGPA cannot be more than 10")
     private Double cgpa;
+
+    @NotNull(message = "Active backlogs field is required")
+    @Min(value = 0, message = "Backlogs cannot be negative")
     private Integer activeBacklogs;
+
     private List<String> skills;
 
     public Student() {

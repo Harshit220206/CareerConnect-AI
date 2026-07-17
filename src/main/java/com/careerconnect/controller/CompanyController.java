@@ -3,6 +3,7 @@ package com.careerconnect.controller;
 import com.careerconnect.entity.Company;
 import com.careerconnect.service.CompanyService;
 import com.careerconnect.service.impl.CompanyServiceImpl;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -15,28 +16,36 @@ public class CompanyController {
     private final CompanyService companyService = new CompanyServiceImpl();
 
     @PostMapping
-    public Company addCompany(@RequestBody Company company) {
-        return companyService.addCompany(company);
+    public ResponseEntity<Company> addCompany(@RequestBody Company company) {
+        Company savedCompany = companyService.addCompany(company);
+        return ResponseEntity.ok(savedCompany);
     }
 
     @GetMapping("/{id}")
-    public Optional<Company> getCompanyById(@PathVariable String id) {
-        return companyService.getCompanyById(id);
+    public ResponseEntity<Company> getCompanyById(@PathVariable String id) {
+        Optional<Company> company = companyService.getCompanyById(id);
+
+        if (company.isPresent()) {
+            return ResponseEntity.ok(company.get());
+        }
+
+        return ResponseEntity.notFound().build();
     }
 
     @GetMapping
-    public List<Company> getAllCompanies() {
-        return companyService.getAllCompanies();
+    public ResponseEntity<List<Company>> getAllCompanies() {
+        return ResponseEntity.ok(companyService.getAllCompanies());
     }
 
     @PutMapping
-    public Company updateCompany(@RequestBody Company company) {
-        return companyService.updateCompany(company);
+    public ResponseEntity<Company> updateCompany(@RequestBody Company company) {
+        Company updatedCompany = companyService.updateCompany(company);
+        return ResponseEntity.ok(updatedCompany);
     }
 
     @DeleteMapping("/{id}")
-    public String deleteCompany(@PathVariable String id) {
+    public ResponseEntity<String> deleteCompany(@PathVariable String id) {
         companyService.deleteCompany(id);
-        return "Company Deleted Successfully";
+        return ResponseEntity.ok("Company Deleted Successfully");
     }
 }
